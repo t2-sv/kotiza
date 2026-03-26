@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="KOTIZA est votre première plateforme digitale de tontine sécurisée et transparente en Afrique francophone, permettant aux communautés d’épargner, financer et grandir ensemble grâce à la technologie.." />
+    <meta content="KOTIZA Maquette" property="og:title" />
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0f172a">
+    <title>KOTIZA Maquette</title>
+</head>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0
+    }
+    
+     :root {
+        --green: #0F8B6D;
+        --green-light: #E6F5F1;
+        --green-dark: #0a6652;
+        --gold: #F4B942;
+        --bg: #F7F9FA;
+        --white: #ffffff;
+        --text: #2D3436;
+        --text2: #636e72;
+        --text3: #b2bec3;
+        --orange: #F59E0B;
+        --orange-light: #FEF3DC;
+        --red: #E17055;
+        --red-light: #FDEDED;
+        --border: #EAECEE
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: #e0e6ea;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding: 20px;
+        gap: 20px;
+        flex-wrap: wrap
+    }
+    
+    .af {
+        width: 375px;
+        height: 760px;
+        background: var(--white);
+        border-radius: 44px;
+        overflow: hidden;
+        position: relative;
+        box-shadow: 0 32px 64px rgba(0, 0, 0, 0.22);
+        border: 8px solid #1a1a1a;
+        flex-shrink: 0
+    }
+    
+    .sc {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg);
+        transition: transform 0.3s cubic-bezier(.4, 0, .2, 1), opacity 0.3s;
+        overflow: hidden
+    }
+    
+    .sc.active {
+        transform: translateX(0);
+        opacity: 1;
+        z-index: 2
+    }
+    
+    .sc.hr {
+        transform: translateX(100%);
+        opacity: 0;
+        z-index: 1
+    }
+    
+    .sc.hl {
+        transform: translateX(-100%);
+        opacity: 0;
+        z-index: 1
+    }
+    
+    .bm {
+        width: 100%;
+        height: 52px;
+        background: var(--green);
+        border: none;
+        border-radius: 14px;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 700;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+    
+    .bm:active {
+        transform: scale(0.98)
+    }
+    
+    .bo {
+        width: 100%;
+        height: 46px;
+        background: transparent;
+        border: 1.5px solid var(--green);
+        border-radius: 13px;
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        margin-top: 10px
+    }
+    
+    .bn {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 74px;
+        background: var(--white);
+        border-top: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+        padding: 0 6px 4px;
+        z-index: 5
+    }
+    
+    .ni {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 3px;
+        cursor: pointer;
+        padding: 7px 12px;
+        border-radius: 11px;
+        flex: 1
+    }
+    
+    .ni.active {
+        background: var(--green-light)
+    }
+    
+    .ni-ic {
+        font-size: 20px;
+        line-height: 1
+    }
+    
+    .ni-lb {
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--text2)
+    }
+    
+    .ni.active .ni-lb {
+        color: var(--green);
+        font-weight: 600
+    }
+    
+    .dh {
+        background: var(--green);
+        padding: 16px 20px 24px
+    }
+    
+    .hc {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 16px;
+        padding: 16px;
+        margin-top: 12px;
+        border: 1px solid rgba(255, 255, 255, 0.25)
+    }
+    
+    .tc {
+        background: var(--white);
+        border-radius: 15px;
+        padding: 13px 15px;
+        margin-bottom: 10px;
+        border: 1px solid var(--border);
+        cursor: pointer
+    }
+    
+    .pb {
+        height: 5px;
+        background: var(--border);
+        border-radius: 3px;
+        margin-top: 11px;
+        overflow: hidden
+    }
+    
+    .pf {
+        height: 100%;
+        background: var(--green);
+        border-radius: 3px
+    }
+    
+    .sb {
+        padding: 3px 8px;
+        border-radius: 20px;
+        font-size: 10px;
+        font-weight: 600
+    }
+    
+    .sa {
+        background: #E6F5F1;
+        color: var(--green)
+    }
+    
+    .sp2 {
+        background: var(--orange-light);
+        color: var(--orange)
+    }
+    
+    .tla {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        font-weight: 600;
+        flex-shrink: 0
+    }
+    
+    .tla.pd {
+        background: var(--green-light);
+        color: var(--green)
+    }
+    
+    .tla.mn {
+        background: var(--green);
+        color: #fff
+    }
+    
+    .tla.wt {
+        background: var(--orange-light);
+        color: var(--orange)
+    }
+    
+    .mc2 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: var(--bg);
+        border: 1.5px solid var(--border);
+        border-radius: 13px;
+        padding: 13px;
+        margin-bottom: 9px;
+        cursor: pointer
+    }
+    
+    .mc2.sel {
+        border-color: var(--green);
+        background: var(--green-light)
+    }
+    
+    .cc {
+        width: 19px;
+        height: 19px;
+        border-radius: 50%;
+        border: 2px solid var(--border);
+        margin-left: auto;
+        display: flex;
+        align-items: center;
+        justify-content: center
+    }
+    
+    .cc.ck {
+        background: var(--green);
+        border-color: var(--green);
+        color: #fff;
+        font-size: 10px
+    }
+    
+    .sov {
+        position: absolute;
+        inset: 0;
+        background: rgba(15, 139, 109, 0.97);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        z-index: 10;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s
+    }
+    
+    .sov.show {
+        opacity: 1;
+        pointer-events: all
+    }
+    
+    .mi {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        background: var(--white);
+        border-radius: 12px;
+        padding: 13px;
+        margin-bottom: 8px;
+        cursor: pointer;
+        border: 1px solid var(--border)
+    }
+    
+    .mi-ic {
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0
+    }
+    
+    .nti {
+        display: flex;
+        gap: 12px;
+        padding: 13px 17px;
+        border-bottom: 1px solid var(--border);
+        background: var(--white);
+        cursor: pointer
+    }
+    
+    .nti.unr {
+        background: var(--green-light)
+    }
+    
+    .nt-ic {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        flex-shrink: 0
+    }
+    
+    .if {
+        width: 100%;
+        height: 48px;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 0 14px;
+        font-size: 14px;
+        font-family: 'Poppins', sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        outline: none
+    }
+    
+    .fo {
+        flex: 1;
+        height: 40px;
+        border: 1.5px solid var(--border);
+        border-radius: 10px;
+        background: var(--bg);
+        font-size: 11px;
+        font-weight: 500;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        color: var(--text2)
+    }
+    
+    .fo.ac {
+        background: var(--green-light);
+        border-color: var(--green);
+        color: var(--green);
+        font-weight: 600
+    }
+    
+    @keyframes pulse {
+        0%,
+        100% {
+            opacity: .4;
+            transform: scale(1)
+        }
+        50% {
+            opacity: 1;
+            transform: scale(1.3)
+        }
+    }
+</style>
+
+<body>
+    <div id="root" style="display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;padding:12px 0">
+        <div style="display:flex;flex-direction:column;gap:7px;min-width:110px;padding-top:4px">
+            <div style="font-size:10px;font-weight:500;color:var(--color-text-secondary);margin-bottom:2px;text-transform:uppercase;letter-spacing:1px">Écrans</div>
+            <button onclick="showScreen('sp')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Splash</button>
+            <button onclick="showScreen('ob')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Intro</button>
+            <button onclick="showScreen('lg')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Connexion</button>
+            <button onclick="showScreen('db')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Dashboard</button>
+            <button onclick="showScreen('cr')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Créer</button>
+            <button onclick="showScreen('dt')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Détail</button>
+            <button onclick="showScreen('py')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Paiement</button>
+            <button onclick="showScreen('nt')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Notifs</button>
+            <button onclick="showScreen('pf')" style="padding:6px 12px;border-radius:7px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);font-size:11px;cursor:pointer;font-family:'Poppins',sans-serif;color:var(--color-text-primary);text-align:left">Profil</button>
+        </div>
+
+        <div class="af">
+
+            <div id="sp" class="sc active" style="background:#0F8B6D;justify-content:center;align-items:center">
+                <img src="WhatsApp Image 2026-03-24 at 10.02.26 PM.jpeg" alt="logo kotiza" width="100" height="100" style="border: 4px; border-radius: 50px; padding: 5px; box-shadow: 0px 4px 10px;" />
+                <div style="font-size:11px;color:rgba(255,255,255,0.75);letter-spacing:3px;text-transform:uppercase;margin-top:20px">La confiance, automatisée</div>
+                <div style="width:7px;height:7px;background:rgba(255,255,255,0.4);border-radius:50%;margin-top:36px;animation:pulse 1.5s ease-in-out infinite"></div>
+            </div>
+
+            <div id="ob" class="sc hr" style="background:var(--white);padding:44px 26px 36px;justify-content:space-between">
+                <div style="width:100%;height:200px;background:var(--green-light);border-radius:22px;display:flex;align-items:center;justify-content:center">
+                    <img src="WhatsApp Image 2026-03-24 at 10.02.26 PM.jpeg" alt="logo kotiza" width="100" height="100" style="border: 4px; border-radius: 50px; padding: 5px; box-shadow: 0px 4px 10px;" />
+                </div>
+                <div>
+                    <div style="font-size:24px;font-weight:700;color:var(--text);line-height:1.2;margin-top:8px">Gérez vos tontines <span style="color:var(--green)">en toute sécurité</span></div>
+                    <div style="font-size:13px;color:var(--text2);line-height:1.6;margin-top:10px">Plus de stress, plus de conflits. KOTIZA automatise votre tontine de A à Z.</div>
+                    <div style="display:flex;gap:6px;margin-top:16px">
+                        <div style="width:22px;height:7px;border-radius:4px;background:var(--green)"></div>
+                        <div style="width:7px;height:7px;border-radius:50%;background:var(--border)"></div>
+                        <div style="width:7px;height:7px;border-radius:50%;background:var(--border)"></div>
+                    </div>
+                </div>
+                <div>
+                    <button class="bm" onclick="showScreen('lg')">Commencer →</button>
+                    <button class="bo" onclick="showScreen('lg')">J'ai déjà un compte</button>
+                </div>
+            </div>
+
+            <div id="lg" class="sc hr" style="background:var(--white);padding:44px 26px 32px">
+                <div style="margin-bottom:30px">
+                    <img src="WhatsApp Image 2026-03-24 at 10.02.26 PM.jpeg" alt="logo kotiza" width="50" height="50" style="border: 4px; border-radius: 50px; padding: 5px; box-shadow: 0px 4px 10px;" />
+                    <div style="font-size:26px;font-weight:700;color:var(--text)">Connexion</div>
+                    <div style="font-size:13px;color:var(--text2);margin-top:5px">Entrez votre numéro pour continuer</div>
+                </div>
+                <div style="margin-bottom:14px">
+                    <div style="font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px">Numéro de téléphone</div>
+                    <div style="display:flex;gap:8px">
+                        <div style="height:48px;padding:0 13px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);font-size:14px;font-family:'Poppins',sans-serif;color:var(--text);display:flex;align-items:center;gap:5px;white-space:nowrap">🇨🇮 +225</div>
+                        <input class="if" type="tel" placeholder="07 00 00 00 00" style="flex:1">
+                    </div>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;background:var(--green-light);border-radius:11px;padding:11px 14px;margin:18px 0">
+                    <span style="font-size:16px">🔒</span>
+                    <span style="font-size:12px;color:var(--green);font-weight:500">Vos cotisations sont sécurisées et automatisées</span>
+                </div>
+                <button class="bm" onclick="showScreen('db')">Recevoir le code OTP →</button>
+                <div style="text-align:center;margin-top:18px;font-size:12px;color:var(--text2)">Connexion rapide</div>
+                <div style="display:flex;gap:10px;margin-top:10px">
+                    <button style="flex:1;height:44px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);font-size:12px;font-family:'Poppins',sans-serif;cursor:pointer;color:var(--text)">👆 Empreinte</button>
+                    <button style="flex:1;height:44px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg);font-size:12px;font-family:'Poppins',sans-serif;cursor:pointer;color:var(--text)">😊 Face ID</button>
+                </div>
+            </div>
+
+            <div id="db" class="sc hr" style="overflow-y:auto">
+                <div class="dh">
+                    <div style="display:flex;justify-content:space-between;align-items:center">
+                        <div>
+                            <div style="font-size:12px;color:rgba(255,255,255,0.8)">Bonjour 👋</div>
+                            <div style="font-size:18px;font-weight:700;color:#fff;margin-top:2px">SAMS TRÉSOR</div>
+                        </div>
+                        <div style="display:flex;align-items:center;gap:10px">
+                            <img src="WhatsApp Image 2026-03-24 at 10.02.26 PM.jpeg" alt="logo kotiza" width="32" height="32" style="border: 4px; border-radius: 50px;" />
+                            <button onclick="showScreen('nt')" style="width:38px;height:38px;background:rgba(255,255,255,0.2);border-radius:50%;border:none;font-size:18px;cursor:pointer;position:relative">🔔<div style="width:7px;height:7px;background:var(--gold);border-radius:50%;position:absolute;top:7px;right:7px;border:1.5px solid var(--green)"></div></button>
+                        </div>
+                    </div>
+                    <div class="hc">
+                        <div style="font-size:11px;color:rgba(255,255,255,0.75)">Épargne totale</div>
+                        <div style="display:flex;align-items:baseline;gap:5px;margin-top:3px">
+                            <div style="font-size:28px;font-weight:700;color:#fff;letter-spacing:-1px">250 000</div>
+                            <div style="font-size:13px;color:rgba(255,255,255,0.8)">FCFA</div>
+                        </div>
+                        <div style="display:flex;gap:9px;margin-top:13px">
+                            <button onclick="showScreen('py')" style="flex:1;height:36px;border-radius:9px;border:none;font-size:12px;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;background:#fff;color:var(--green)">+ Cotiser</button>
+                            <button style="flex:1;height:36px;border-radius:9px;border:none;font-size:12px;font-family:'Poppins',sans-serif;font-weight:600;cursor:pointer;background:rgba(255,255,255,0.2);color:#fff">Historique</button>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:16px 18px 85px">
+                    <div style="display:flex;gap:10px;margin-bottom:18px">
+                        <div onclick="showScreen('cr')" style="flex:1;background:var(--white);border:1px solid var(--border);border-radius:13px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+                            <div style="width:38px;height:38px;border-radius:11px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:18px">➕</div>
+                            <div style="font-size:11px;font-weight:500;color:var(--text);text-align:center">Créer tontine</div>
+                        </div>
+                        <div style="flex:1;background:var(--white);border:1px solid var(--border);border-radius:13px;padding:13px 10px;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer">
+                            <div style="width:38px;height:38px;border-radius:11px;background:#FEF3DC;display:flex;align-items:center;justify-content:center;font-size:18px">🔍</div>
+                            <div style="font-size:11px;font-weight:500;color:var(--text);text-align:center">Rejoindre</div>
+                        </div>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+                        <div style="font-size:15px;font-weight:600;color:var(--text)">Mes tontines</div>
+                        <div style="font-size:12px;color:var(--green);font-weight:500;cursor:pointer">Voir tout</div>
+                    </div>
+                    <div class="tc" onclick="showScreen('dt')">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                            <div>
+                                <div style="font-size:14px;font-weight:600;color:var(--text)">Entrepreneurs Abidjan</div>
+                                <div style="font-size:11px;color:var(--text2);margin-top:2px">12 membres • Tour 4/12</div>
+                            </div>
+                            <div class="sb sa">Actif</div>
+                        </div>
+                        <div class="pb">
+                            <div class="pf" style="width:33%"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:7px">
+                            <div style="font-size:11px;color:var(--text2)">Prochain: <strong style="color:var(--text)">25 Avr</strong></div>
+                            <div style="font-size:11px;color:var(--text2)"><strong style="color:var(--text)">25 000</strong> FCFA</div>
+                        </div>
+                    </div>
+                    <div class="tc" onclick="showScreen('dt')">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                            <div>
+                                <div style="font-size:14px;font-weight:600;color:var(--text)">Famille Kouakou</div>
+                                <div style="font-size:11px;color:var(--text2);margin-top:2px">8 membres • Tour 2/8</div>
+                            </div>
+                            <div class="sb sa">Actif</div>
+                        </div>
+                        <div class="pb">
+                            <div class="pf" style="width:25%"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:7px">
+                            <div style="font-size:11px;color:var(--text2)">Prochain: <strong style="color:var(--text)">30 Avr</strong></div>
+                            <div style="font-size:11px;color:var(--text2)"><strong style="color:var(--text)">50 000</strong> FCFA</div>
+                        </div>
+                    </div>
+                    <div class="tc">
+                        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+                            <div>
+                                <div style="font-size:14px;font-weight:600;color:var(--text)">Business Club MIAGE</div>
+                                <div style="font-size:11px;color:var(--text2);margin-top:2px">6 membres • Tour 1/6</div>
+                            </div>
+                            <div class="sb sp2">En attente</div>
+                        </div>
+                        <div class="pb">
+                            <div class="pf" style="width:0%"></div>
+                        </div>
+                        <div style="display:flex;justify-content:space-between;margin-top:7px">
+                            <div style="font-size:11px;color:var(--text2)">Début: <strong style="color:var(--text)">1 Mai 2026</strong></div>
+                            <div style="font-size:11px;color:var(--text2)"><strong style="color:var(--text)">100 000</strong> FCFA</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bn">
+                    <div class="ni active" onclick="showScreen('db')">
+                        <div class="ni-ic">🏠</div>
+                        <div class="ni-lb">Accueil</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('dt')">
+                        <div class="ni-ic">👥</div>
+                        <div class="ni-lb">Tontines</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('py')">
+                        <div class="ni-ic">💰</div>
+                        <div class="ni-lb">Paiements</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('pf')">
+                        <div class="ni-ic">👤</div>
+                        <div class="ni-lb">Profil</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cr" class="sc hr" style="background:var(--white);overflow-y:auto">
+                <div style="padding:22px 22px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border)">
+                    <button onclick="showScreen('db')" style="background:var(--bg);border:none;border-radius:9px;width:34px;height:34px;font-size:16px;cursor:pointer">←</button>
+                    <div style="font-size:18px;font-weight:700;color:var(--text)">Nouvelle tontine</div>
+                </div>
+                <div style="padding:20px 22px 90px">
+                    <div style="margin-bottom:17px">
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Nom de la tontine</div><input class="if" value="Mon Business Club"></div>
+                    <div style="margin-bottom:17px">
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Montant de cotisation (FCFA)</div><input class="if" value="25000"></div>
+                    <div style="margin-bottom:17px">
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Fréquence</div>
+                        <div style="display:flex;gap:7px">
+                            <button class="fo">Jour</button><button class="fo">Semaine</button><button class="fo ac">Mois</button>
+                        </div>
+                    </div>
+                    <div style="margin-bottom:17px">
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Nombre de membres</div><input class="if" value="10"></div>
+                    <div style="margin-bottom:17px">
+                        <div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:6px">Ordre des bénéficiaires</div>
+                        <div style="display:flex;gap:8px">
+                            <div style="flex:1;border:1.5px solid var(--green);border-radius:10px;padding:12px;background:var(--green-light);cursor:pointer;text-align:center">
+                                <div style="font-size:20px">🔀</div>
+                                <div style="font-size:11px;font-weight:600;color:var(--green);margin-top:4px">Tirage auto</div>
+                            </div>
+                            <div style="flex:1;border:1.5px solid var(--border);border-radius:10px;padding:12px;background:var(--bg);cursor:pointer;text-align:center">
+                                <div style="font-size:20px">✏️</div>
+                                <div style="font-size:11px;font-weight:600;color:var(--text2);margin-top:4px">Manuel</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="bm" onclick="showScreen('dt')" style="margin-top:8px">✅ Créer la tontine</button>
+                </div>
+            </div>
+
+            <div id="dt" class="sc hr" style="overflow-y:auto">
+                <div style="background:var(--green);padding:18px 22px 28px">
+                    <button onclick="showScreen('db')" style="background:rgba(255,255,255,0.2);border:none;border-radius:9px;padding:7px 13px;color:#fff;font-size:12px;font-family:'Poppins',sans-serif;cursor:pointer;margin-bottom:14px">← Retour</button>
+                    <div style="font-size:20px;font-weight:700;color:#fff">Entrepreneurs Abidjan</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:4px">12 membres • Mensuel</div>
+                    <div style="display:flex;gap:10px;margin-top:16px">
+                        <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:11px;padding:11px;border:1px solid rgba(255,255,255,0.2)">
+                            <div style="font-size:16px;font-weight:700;color:#fff">25K</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.75);margin-top:2px">FCFA / tour</div>
+                        </div>
+                        <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:11px;padding:11px;border:1px solid rgba(255,255,255,0.2)">
+                            <div style="font-size:16px;font-weight:700;color:#fff">4/12</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.75);margin-top:2px">Tour actuel</div>
+                        </div>
+                        <div style="flex:1;background:rgba(255,255,255,0.15);border-radius:11px;padding:11px;border:1px solid rgba(255,255,255,0.2)">
+                            <div style="font-size:16px;font-weight:700;color:#fff">25 Avr</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.75);margin-top:2px">Prochain</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:18px 18px 90px">
+                    <div style="font-size:14px;font-weight:600;color:var(--text);margin-bottom:10px">Suivi des membres</div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+                        <div class="tla pd">JK</div>
+                        <div style="flex:1">
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Jean Kouassi <span style="background:var(--gold);color:#fff;font-size:9px;font-weight:700;padding:2px 7px;border-radius:20px;margin-left:4px">Tour 1 ✓</span></div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Payé le 5 Jan 2026</div>
+                        </div>
+                        <div style="font-size:12px;font-weight:600;color:var(--green)">✓ Payé</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+                        <div class="tla pd">AF</div>
+                        <div style="flex:1">
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Awa Fofana</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Payé le 3 Fév 2026</div>
+                        </div>
+                        <div style="font-size:12px;font-weight:600;color:var(--green)">✓ Payé</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:12px;background:var(--green-light);border:1px solid rgba(15,139,109,0.2);margin:4px 0">
+                        <div class="tla mn">ST</div>
+                        <div style="flex:1">
+                            <div style="font-size:13px;font-weight:600;color:var(--green)">Sams Trésor (Toi)</div>
+                            <div style="font-size:11px;color:var(--green);margin-top:2px">À payer avant le 25 Avr</div>
+                        </div>
+                        <div style="font-size:12px;font-weight:600;color:var(--green)">⟳ En cours</div>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)">
+                        <div class="tla wt">ED</div>
+                        <div style="flex:1">
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Élisée D.</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Tour 5 — Mai 2026</div>
+                        </div>
+                        <div style="font-size:12px;font-weight:600;color:var(--orange)">En attente</div>
+                    </div>
+                    <button class="bm" onclick="showScreen('py')" style="margin-top:18px">💳 Payer ma cotisation</button>
+                </div>
+                <div class="bn">
+                    <div class="ni" onclick="showScreen('db')">
+                        <div class="ni-ic">🏠</div>
+                        <div class="ni-lb">Accueil</div>
+                    </div>
+                    <div class="ni active" onclick="showScreen('dt')">
+                        <div class="ni-ic">👥</div>
+                        <div class="ni-lb">Tontines</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('py')">
+                        <div class="ni-ic">💰</div>
+                        <div class="ni-lb">Paiements</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('pf')">
+                        <div class="ni-ic">👤</div>
+                        <div class="ni-lb">Profil</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="py" class="sc hr" style="background:var(--white);overflow-y:auto">
+                <div class="sov" id="sov">
+                    <div style="width:72px;height:72px;background:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px">✓</div>
+                    <div style="font-size:22px;font-weight:700;color:#fff">Paiement envoyé !</div>
+                    <div style="font-size:13px;color:rgba(255,255,255,0.85);text-align:center;padding:0 28px;line-height:1.6">Votre cotisation a été confirmée. L'historique a été mis à jour.</div>
+                    <button onclick="document.getElementById('sov').classList.remove('show');showScreen('db')" style="background:#fff;color:var(--green);border:none;border-radius:12px;padding:12px 28px;font-size:14px;font-weight:700;font-family:'Poppins',sans-serif;cursor:pointer;margin-top:6px">Retour à l'accueil</button>
+                </div>
+                <div style="padding:18px 22px 14px;display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--border);background:var(--bg)">
+                    <button onclick="showScreen('dt')" style="background:var(--white);border:1px solid var(--border);border-radius:9px;width:34px;height:34px;font-size:16px;cursor:pointer">←</button>
+                    <div style="font-size:17px;font-weight:700;color:var(--text)">Payer ma cotisation</div>
+                </div>
+                <div style="padding:22px;padding-bottom:30px">
+                    <div style="background:var(--green);border-radius:22px;padding:26px;text-align:center;margin-bottom:22px">
+                        <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-bottom:7px">Montant à payer</div>
+                        <div style="font-size:38px;font-weight:700;color:#fff;letter-spacing:-2px">25 000</div>
+                        <div style="font-size:14px;color:rgba(255,255,255,0.8);margin-top:3px">FCFA</div>
+                        <div style="display:flex;align-items:center;justify-content:center;gap:6px;margin-top:11px;background:rgba(255,255,255,0.15);border-radius:9px;padding:7px 14px">
+                            <span style="font-size:12px;color:rgba(255,255,255,0.9)">⏰ Deadline : 25 Avril 2026</span>
+                        </div>
+                    </div>
+                    <div style="font-size:11px;font-weight:600;color:var(--text2);margin-bottom:10px;text-transform:uppercase;letter-spacing:1px">Méthode de paiement</div>
+                    <div class="mc2 sel" id="mc1">
+                        <div style="width:40px;height:40px;border-radius:11px;background:#FFD700;display:flex;align-items:center;justify-content:center;font-size:20px">📱</div>
+                        <div>
+                            <div style="font-size:14px;font-weight:600;color:var(--text)">Mobile Money</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Orange / MTN / Wave</div>
+                        </div>
+                        <div class="cc ck" id="c1">✓</div>
+                    </div>
+                    <div class="mc2" id="mc2" onclick="selMethod(2)">
+                        <div style="width:40px;height:40px;border-radius:11px;background:#EEF2FF;display:flex;align-items:center;justify-content:center;font-size:20px">💳</div>
+                        <div>
+                            <div style="font-size:14px;font-weight:600;color:var(--text)">Carte bancaire</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Visa / Mastercard</div>
+                        </div>
+                        <div class="cc" id="c2"></div>
+                    </div>
+                    <div class="mc2" id="mc3" onclick="selMethod(3)">
+                        <div style="width:40px;height:40px;border-radius:11px;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:20px">💰</div>
+                        <div>
+                            <div style="font-size:14px;font-weight:600;color:var(--text)">Solde KOTIZA</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:2px">Disponible : 50 000 FCFA</div>
+                        </div>
+                        <div class="cc" id="c3"></div>
+                    </div>
+                    <button class="bm" onclick="document.getElementById('sov').classList.add('show')" style="margin-top:18px">✅ Confirmer le paiement</button>
+                </div>
+                <div class="bn">
+                    <div class="ni" onclick="showScreen('db')">
+                        <div class="ni-ic">🏠</div>
+                        <div class="ni-lb">Accueil</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('dt')">
+                        <div class="ni-ic">👥</div>
+                        <div class="ni-lb">Tontines</div>
+                    </div>
+                    <div class="ni active">
+                        <div class="ni-ic">💰</div>
+                        <div class="ni-lb">Paiements</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('pf')">
+                        <div class="ni-ic">👤</div>
+                        <div class="ni-lb">Profil</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="nt" class="sc hr" style="overflow-y:auto">
+                <div style="padding:20px 22px 14px;background:var(--white);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px">
+                    <button onclick="showScreen('db')" style="background:var(--bg);border:none;border-radius:9px;width:34px;height:34px;font-size:16px;cursor:pointer">←</button>
+                    <div style="font-size:20px;font-weight:700;color:var(--text)">Notifications</div>
+                </div>
+                <div style="padding-bottom:85px">
+                    <div style="padding:8px 18px;font-size:11px;font-weight:600;color:var(--text2);background:var(--bg);text-transform:uppercase;letter-spacing:1px">Aujourd'hui</div>
+                    <div class="nti unr">
+                        <div class="nt-ic" style="background:var(--green-light)">✓</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Paiement confirmé</div>
+                            <div style="font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5">Votre cotisation de 25 000 FCFA pour "Entrepreneurs Abidjan" a été reçue.</div>
+                            <div style="font-size:10px;color:var(--text3);margin-top:3px">Il y a 2 heures</div>
+                        </div>
+                    </div>
+                    <div class="nti unr">
+                        <div class="nt-ic" style="background:#FEF3DC">⏰</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Rappel cotisation</div>
+                            <div style="font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5">Votre cotisation pour "Famille Kouakou" est due dans 5 jours.</div>
+                            <div style="font-size:10px;color:var(--text3);margin-top:3px">Il y a 4 heures</div>
+                        </div>
+                    </div>
+                    <div style="padding:8px 18px;font-size:11px;font-weight:600;color:var(--text2);background:var(--bg);text-transform:uppercase;letter-spacing:1px">Hier</div>
+                    <div class="nti">
+                        <div class="nt-ic" style="background:#EEF2FF">🎉</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Tour attribué</div>
+                            <div style="font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5">Awa Fofana a reçu 300 000 FCFA de la tontine "Entrepreneurs Abidjan".</div>
+                            <div style="font-size:10px;color:var(--text3);margin-top:3px">Hier, 14h30</div>
+                        </div>
+                    </div>
+                    <div class="nti">
+                        <div class="nt-ic" style="background:var(--green-light)">👥</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Nouveau membre</div>
+                            <div style="font-size:12px;color:var(--text2);margin-top:2px;line-height:1.5">Samuel Dagé a rejoint "Business Club MIAGE".</div>
+                            <div style="font-size:10px;color:var(--text3);margin-top:3px">Hier, 09h15</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="bn">
+                    <div class="ni" onclick="showScreen('db')">
+                        <div class="ni-ic">🏠</div>
+                        <div class="ni-lb">Accueil</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('dt')">
+                        <div class="ni-ic">👥</div>
+                        <div class="ni-lb">Tontines</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('py')">
+                        <div class="ni-ic">💰</div>
+                        <div class="ni-lb">Paiements</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('pf')">
+                        <div class="ni-ic">👤</div>
+                        <div class="ni-lb">Profil</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="pf" class="sc hr" style="overflow-y:auto">
+                <div style="background:var(--green);padding:22px 22px 36px;text-align:center">
+                    <div style="width:68px;height:68px;border-radius:50%;background:#fff;margin:0 auto 10px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;color:var(--green)">ST</div>
+                    <div style="font-size:18px;font-weight:700;color:#fff">Sams Trésor Fiegny</div>
+                    <div style="font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px">+225 07 00 00 00 00</div>
+                    <div style="background:rgba(255,255,255,0.15);border-radius:13px;padding:11px 17px;margin-top:14px;border:1px solid rgba(255,255,255,0.25);display:flex;align-items:center;justify-content:space-between">
+                        <div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.75);text-transform:uppercase;letter-spacing:1px">Score KOTIZA</div>
+                            <div style="font-size:26px;font-weight:700;color:#fff">92%</div>
+                        </div>
+                        <div>
+                            <div style="font-size:16px">⭐⭐⭐⭐</div>
+                            <div style="font-size:10px;color:rgba(255,255,255,0.75);text-align:right;margin-top:3px">Très fiable</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="padding:18px 18px 90px;margin-top:-16px">
+                    <div style="display:flex;gap:9px;margin-bottom:18px">
+                        <div style="flex:1;background:var(--white);border-radius:13px;padding:13px;text-align:center;border:1px solid var(--border)">
+                            <div style="font-size:18px;font-weight:700;color:var(--green)">3</div>
+                            <div style="font-size:10px;color:var(--text2);margin-top:3px">Tontines actives</div>
+                        </div>
+                        <div style="flex:1;background:var(--white);border-radius:13px;padding:13px;text-align:center;border:1px solid var(--border)">
+                            <div style="font-size:18px;font-weight:700;color:var(--text)">18</div>
+                            <div style="font-size:10px;color:var(--text2);margin-top:3px">Paiements à temps</div>
+                        </div>
+                        <div style="flex:1;background:var(--white);border-radius:13px;padding:13px;text-align:center;border:1px solid var(--border)">
+                            <div style="font-size:18px;font-weight:700;color:var(--gold)">0</div>
+                            <div style="font-size:10px;color:var(--text2);margin-top:3px">Retards</div>
+                        </div>
+                    </div>
+                    <div class="mi">
+                        <div class="mi-ic" style="background:var(--green-light)">🔒</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Sécurité</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:1px">PIN, biométrie, 2FA</div>
+                        </div>
+                        <div style="margin-left:auto;color:var(--text3);font-size:16px">›</div>
+                    </div>
+                    <div class="mi">
+                        <div class="mi-ic" style="background:#EEF2FF">📊</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Historique complet</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:1px">Toutes vos transactions</div>
+                        </div>
+                        <div style="margin-left:auto;color:var(--text3);font-size:16px">›</div>
+                    </div>
+                    <div class="mi">
+                        <div class="mi-ic" style="background:#FEF3DC">🔔</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--text)">Notifications</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:1px">Rappels et alertes</div>
+                        </div>
+                        <div style="margin-left:auto;color:var(--text3);font-size:16px">›</div>
+                    </div>
+                    <div class="mi">
+                        <div class="mi-ic" style="background:var(--red-light)">🚪</div>
+                        <div>
+                            <div style="font-size:13px;font-weight:600;color:var(--red)">Déconnexion</div>
+                            <div style="font-size:11px;color:var(--text2);margin-top:1px">Se déconnecter de KOTIZA</div>
+                        </div>
+                        <div style="margin-left:auto;color:var(--red);font-size:16px">›</div>
+                    </div>
+                </div>
+                <div class="bn">
+                    <div class="ni" onclick="showScreen('db')">
+                        <div class="ni-ic">🏠</div>
+                        <div class="ni-lb">Accueil</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('dt')">
+                        <div class="ni-ic">👥</div>
+                        <div class="ni-lb">Tontines</div>
+                    </div>
+                    <div class="ni" onclick="showScreen('py')">
+                        <div class="ni-ic">💰</div>
+                        <div class="ni-lb">Paiements</div>
+                    </div>
+                    <div class="ni active">
+                        <div class="ni-ic">👤</div>
+                        <div class="ni-lb">Profil</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+<script>
+    let cur = 'sp';
+    const LOGO = 'data:image/jpeg;base64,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AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAP/EAAL/2gAMAwEAAgADAAAAEBPPPLPPPPPPPPPLPPPPLLPPPPPLPPPPPPPPPPDPLPPPPPPLPPHPPPPPPPPPPPPPPFOPPPPPOPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPAIPPPPPLPLHPPPPLPPPPPNLNNPPPPPLNPNNPPPPPLPPPPPPPPPLPPPPPLPPPPPPPFLPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPNPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPHPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPPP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';
+    document.querySelectorAll('img[id^="logo"]').forEach(img => img.src = LOGO);
+
+    function showScreen(id) {
+        if (id === cur) return;
+        const p = document.getElementById(cur),
+            n = document.getElementById(id);
+        if (!n) return;
+        p.classList.remove('active');
+        p.classList.add('hl');
+        n.classList.remove('hr', 'hl');
+        n.classList.add('active');
+        cur = id;
+    }
+
+    function selMethod(n) {
+        [1, 2, 3].forEach(i => {
+            document.getElementById('mc' + i).classList.remove('sel');
+            const c = document.getElementById('c' + i);
+            c.classList.remove('ck');
+            c.textContent = '';
+        });
+        document.getElementById('mc' + n).classList.add('sel');
+        const c = document.getElementById('c' + n);
+        c.classList.add('ck');
+        c.textContent = '✓';
+    }
+    setTimeout(() => showScreen('ob'), 2000);
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/service-worker.js');
+    }
+</script>
