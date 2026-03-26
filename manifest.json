@@ -1,7 +1,8 @@
 {
     "name": "KOTIZA",
     "short_name": "KOTIZA",
-    "start_url": "/",
+    "start_url": "/kotiza/",
+  "scope": "/kotiza/"
     "display": "standalone",
     "background_color": "#ffffff",
     "theme_color": "#0f172a",
